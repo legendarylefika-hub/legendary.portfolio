@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MR LEGENDARY | Portfolio</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background: #000;
+      color: #0f0;
+      overflow: hidden;
+    }
+    video#bgVideo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+    }
+    canvas#particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .container {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    .section {
+      margin-top: 40px;
+    }
+    .section h2 {
+      margin-bottom: 10px;
+      color: #0ff;
+    }
+    a {
+      color: #0f0;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body><!-- Background video -->
+  <video autoplay muted loop id="bgVideo">
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Particle canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Main content -->
+  <div class="container">
+    <h1>MR LEGENDARY</h1>
+    <p>I'M MR LEGENDARY TRS — THE UPCOMING PRO BLACK HAT HACKER</p>
+
+    <div class="section">
+      <h2>What I Do</h2>
+      <p>WEB DEV AND DESIGNER</p>
+    </div>
+
+    <div class="section">
+      <h2>Skills</h2>
+      <p>HTML, CSS, JAVASCRIPT</p>
+    </div>
+
+    <div class="section">
+      <h2>Projects</h2>
+      <p><strong>TARRAGON SQUAD COMPANY</strong></p>
+    </div>
+
+    <div class="section">
+      <h2>Contact</h2>
+      <p>Contact me via <a href="https://wa.me/27748130681" target="_blank">WhatsApp</a></p>
+    </div>
+  </div>
+
+  <!-- Particles JS -->
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+
+    let particles = [];
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        radius: Math.random() * 2 + 1,dx: Math.random() * 0.5 - 0.25,
+        dy: Math.random() * 0.5 - 0.25
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f0';
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > w) p.dx *= -1;
+        if (p.y < 0 || p.y > h) p.dy *= -1;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+    window.onresize = () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    };
+  </script>
+
+</body>
+</html>
